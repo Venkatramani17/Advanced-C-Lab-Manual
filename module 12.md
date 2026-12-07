@@ -1,132 +1,417 @@
+# ADVANCED C PROGRAMMING – MODULE 12
 
+## EXP NO: 26 – C PROGRAM TO DISPLAY STACK ELEMENTS USING LINKED LIST
 
-EXP NO 26: C PROGRAM TO DISPLAY STACK ELEMENTS USING LINKED LIST.
-Aim:
-To write a C program to display stack elements using linked list.
+### Aim:
+To write a C program to display stack elements using a linked list.
 
-Algorithm:
-1.	Define a structure Node with two members: data to store the integer value and next to point to the next node in the linked list.
-2.	Declare a global variable head representing the starting node of the linked list.
-3.	Define a function display to print the elements of the linked list.
-4.	Declare a pointer p and initialize it with the head of the linked list.
-5.	Use a while loop to traverse the linked list:
-6.	Print the data of the current node.
-7.	Move to the next node using the next pointer.
- 
-Program:
+### Algorithm:
+1. Start the program.
+2. Define a structure Node containing integer data and a next pointer.
+3. Declare a global pointer head and initialize it to NULL.
+4. Insert elements into the stack using the push function.
+5. Define the display function.
+6. Initialize a temporary pointer p to head.
+7. Traverse the linked list using a while loop.
+8. Print the data of the current node.
+9. Move to the next node using the next pointer.
+10. End the program.
 
-//type your code here
+### Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
-Output:
+struct Node
+{
+    int data;
+    struct Node *next;
+} *head = NULL;
 
-//paste your output here
+void push(int x)
+{
+    struct Node *p = malloc(sizeof(struct Node));
+    p->data = x;
+    p->next = head;
+    head = p;
+}
 
+void display()
+{
+    struct Node *p = head;
 
-Result:
-Thus, the program to display stack elements using linked list is verified successfully. 
+    while(p != NULL)
+    {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
 
+int main()
+{
+    push(10);
+    push(20);
+    push(30);
 
+    printf("Stack elements:\n");
+    display();
 
-EXP.NO 27: C PROGRAM TO POP AN ELEMENT FROM THE GIVEN STACK USING 
-LINKED LIST.
-Aim:
-To write a C program to pop an element from the given stack using liked list.
+    return 0;
+}
+```
 
-Algorithm:
-1.	Check for Empty Stack
-2.	If head is equal to NULL, Print "Stack is empty."
-3.	Else Proceed to the next step.
-4.	Set head to point to the next node in the stack.
- 
-Program:
+### Output:
+```text
+Stack elements:
+30
+20
+10
+```
 
-//type your code here
+### Result:
+Thus, the program to display stack elements using a linked list is verified successfully.
 
-Output:
+---
 
-//paste your output here
+## EXP NO: 27 – C PROGRAM TO POP AN ELEMENT FROM THE GIVEN STACK USING LINKED LIST
 
+### Aim:
+To write a C program to pop an element from the given stack using a linked list.
 
+### Algorithm:
+1. Start the program.
+2. Define the structure for a stack node.
+3. Initialize the head pointer to NULL.
+4. Insert elements using the push function.
+5. Define the pop function.
+6. Check whether head is NULL.
+7. If the stack is empty, print "Stack is empty".
+8. Otherwise, store head in a temporary pointer.
+9. Update head to point to the next node.
+10. Free the memory allocated to the deleted node.
+11. Display the remaining stack elements.
+12. End the program.
 
-Result:
-Thus, the program to pop an element from the given stack using liked list is verified successfully.
+### Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
- 
-EXP NO:28 C PROGRAM TO DISPLAY QUEUE ELEMENTS USING LINKED LIST.
-Aim:
-To write a C program to display queue elements using linked list.
-Algorithm:
-1.	Check if Queue is Empty
-2.	Display Queue Elements
-3.	Print the data of the current node pointed to by front
-4.	Update front to point to the next node.
-5.	End the display function.
- 
-Program:
+struct Node
+{
+    int data;
+    struct Node *next;
+} *head = NULL;
 
-//type your code here
+void push(int x)
+{
+    struct Node *p = malloc(sizeof(struct Node));
+    p->data = x;
+    p->next = head;
+    head = p;
+}
 
-Output:
+void pop()
+{
+    if(head == NULL)
+        printf("Stack is empty\n");
+    else
+    {
+        struct Node *p = head;
+        printf("Popped element: %d\n", p->data);
 
-//paste your output here
+        head = head->next;
+        free(p);
+    }
+}
 
-Result:
-Thus, the program to display queue elements using linked list is verified successfully.
+void display()
+{
+    struct Node *p = head;
 
+    while(p != NULL)
+    {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
 
- 
-EXP NO:29 C PROGRAM TO INSERT ELEMENTS IN QUEUE USING LINKED LIST
+int main()
+{
+    push(10);
+    push(20);
+    push(30);
 
-Aim:
-To write a C program to insert elements in queue using linked list
+    printf("Before pop:\n");
+    display();
 
-Algorithm:
-1.	Allocate Memory for New Node
-2.	Set Data and Next Pointer
-3.	Check if Queue is Empty
-4.	Set both front and rear to point to the new node p.
-5.	Set the next pointer of the current rear to point to the new node p.
-6.	End of Enqueue Operation
- 
-Program:
+    pop();
 
-//type your code here
+    printf("After pop:\n");
+    display();
 
-Output:
+    return 0;
+}
+```
 
-//paste your output here
+### Output:
+```text
+Before pop:
+30
+20
+10
+Popped element: 30
+After pop:
+20
+10
+```
 
-Result:
-Thus, the program to insert elements in queue using linked list is verified successfully.
+### Result:
+Thus, the program to pop an element from the given stack using a linked list is verified successfully.
 
+---
 
+## EXP NO: 28 – C PROGRAM TO DISPLAY QUEUE ELEMENTS USING LINKED LIST
 
-EXP NO:30 C FUNCTION TO FIND THE PEEK OF QUEUE USING LINKED LIST.
+### Aim:
+To write a C program to display queue elements using a linked list.
 
+### Algorithm:
+1. Start the program.
+2. Define a structure Node containing integer data and a next pointer.
+3. Initialize front and rear pointers to NULL.
+4. Insert elements into the queue.
+5. Define the display function.
+6. Check whether the queue is empty.
+7. Initialize a temporary pointer to front.
+8. Traverse the linked list and print each element.
+9. Move the temporary pointer to the next node.
+10. End the program.
 
-Aim:
+### Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
-The aim of this function is to retrieve the "peek" (the front element) of a queue implemented using a linked list
+struct Node
+{
+    int data;
+    struct Node *next;
+} *front = NULL, *rear = NULL;
 
-Algorithm:
+void enqueue(int x)
+{
+    struct Node *p = malloc(sizeof(struct Node));
+    p->data = x;
+    p->next = NULL;
 
-1.	Check if the queue is empty:
-o	If the queue is empty (i.e., the front pointer is NULL), return an error or a message indicating that the queue is empty.
-2.	Access the front element:
-o	If the queue is not empty, return the data stored in the front node of the linked list (i.e., the element at the head of the queue).
+    if(front == NULL)
+        front = rear = p;
+    else
+    {
+        rear->next = p;
+        rear = p;
+    }
+}
 
-Program:
+void display()
+{
+    struct Node *p = front;
 
-//type your code here
+    if(front == NULL)
+        printf("Queue is empty\n");
+    else
+    {
+        while(p != NULL)
+        {
+            printf("%d\n", p->data);
+            p = p->next;
+        }
+    }
+}
 
-Output:
+int main()
+{
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
 
-//paste your output here
+    printf("Queue elements:\n");
+    display();
 
+    return 0;
+}
+```
 
+### Output:
+```text
+Queue elements:
+10
+20
+30
+```
 
-Result:
+### Result:
+Thus, the program to display queue elements using a linked list is verified successfully.
 
-Thus, the program to retrieve the "peek" (the front element) of a queue implemented using a linked list is verified successfully.
+---
 
+## EXP NO: 29 – C PROGRAM TO INSERT ELEMENTS IN QUEUE USING LINKED LIST
 
+### Aim:
+To write a C program to insert elements in a queue using a linked list.
+
+### Algorithm:
+1. Start the program.
+2. Define a structure Node containing data and a next pointer.
+3. Initialize front and rear pointers to NULL.
+4. Define the enqueue function.
+5. Allocate memory for a new node using malloc().
+6. Assign the given value to the new node and initialize its next pointer to NULL.
+7. If the queue is empty, assign the new node to both front and rear.
+8. Otherwise, connect the current rear node to the new node.
+9. Update rear to point to the new node.
+10. Display the queue elements.
+11. End the program.
+
+### Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node
+{
+    int data;
+    struct Node *next;
+} *front = NULL, *rear = NULL;
+
+void enqueue(int x)
+{
+    struct Node *p = malloc(sizeof(struct Node));
+    p->data = x;
+    p->next = NULL;
+
+    if(front == NULL)
+        front = rear = p;
+    else
+    {
+        rear->next = p;
+        rear = p;
+    }
+}
+
+void display()
+{
+    struct Node *p = front;
+
+    while(p != NULL)
+    {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
+
+int main()
+{
+    int x;
+
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    printf("Enter element to insert: ");
+    scanf("%d", &x);
+
+    enqueue(x);
+
+    printf("Queue elements:\n");
+    display();
+
+    return 0;
+}
+```
+
+### Output:
+```text
+Enter element to insert: 40
+Queue elements:
+10
+20
+30
+40
+```
+
+### Result:
+Thus, the program to insert elements in a queue using a linked list is verified successfully.
+
+---
+
+## EXP NO: 30 – C FUNCTION TO FIND THE PEEK OF QUEUE USING LINKED LIST
+
+### Aim:
+To write a C function to retrieve the front element of a queue implemented using a linked list.
+
+### Algorithm:
+1. Start the program.
+2. Define a structure Node containing floating-point data and a next pointer.
+3. Initialize front and rear pointers to NULL.
+4. Insert elements into the queue using the enqueue function.
+5. Define the peek function.
+6. Check whether front is NULL.
+7. If the queue is empty, print "Queue is empty".
+8. Otherwise, access and display the data stored in the front node.
+9. End the program.
+
+### Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node
+{
+    float data;
+    struct Node *next;
+} *front = NULL, *rear = NULL;
+
+void enqueue(float x)
+{
+    struct Node *p = malloc(sizeof(struct Node));
+    p->data = x;
+    p->next = NULL;
+
+    if(front == NULL)
+        front = rear = p;
+    else
+    {
+        rear->next = p;
+        rear = p;
+    }
+}
+
+void peek()
+{
+    if(front == NULL)
+        printf("Queue is empty\n");
+    else
+        printf("Peek: %.2f\n", front->data);
+}
+
+int main()
+{
+    enqueue(10.11);
+    enqueue(20.22);
+    enqueue(30.33);
+
+    peek();
+
+    return 0;
+}
+```
+
+### Output:
+```text
+Peek: 10.11
+```
+
+### Result:
+Thus, the program to retrieve the peek (the front element) of a queue implemented using a linked list is verified successfully.
