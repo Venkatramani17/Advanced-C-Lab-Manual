@@ -1,144 +1,490 @@
-EXP NO:16 C PROGRAM TO SEARCH A GIVEN ELEMENT IN THE GIVEN LINKED LIST.
-Aim:
+# ADVANCED C PROGRAMMING – MODULE 10
+
+## EXP NO: 16 – C PROGRAM TO SEARCH A GIVEN ELEMENT IN THE GIVEN LINKED LIST
+
+### Aim:
 To write a C program to search a given element in the given linked list.
 
-Algorithm:
-1.	Define the structure for a node in a linked list.
-2.	Define the search function to find a specific character in the linked list.
-3.	Initialize the head of the linked list as needed.
-4.	Call the search function and perform other linked list operations as needed.
- 
-Program:
+### Algorithm:
+1. Start the program.
+2. Define the structure for a node containing character data and a next pointer.
+3. Initialize the head pointer to NULL.
+4. Insert elements into the linked list.
+5. Define the search function to accept a character.
+6. Traverse the linked list and compare each node's data with the given character.
+7. If the element is found, print its position.
+8. Otherwise, print "Element not found".
+9. End the program.
 
-//type your code here
+### Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
-Output:
+struct node
+{
+    char data;
+    struct node *next;
+} *head = NULL;
 
-//paste your output here
+void insert(char x)
+{
+    struct node *newnode = malloc(sizeof(struct node));
+    newnode->data = x;
+    newnode->next = NULL;
 
+    if(head == NULL)
+        head = newnode;
+    else
+    {
+        struct node *temp = head;
 
+        while(temp->next != NULL)
+            temp = temp->next;
 
-Result:
+        temp->next = newnode;
+    }
+}
+
+void search(char x)
+{
+    struct node *temp = head;
+    int pos = 1;
+
+    while(temp != NULL)
+    {
+        if(temp->data == x)
+        {
+            printf("Element found at position %d\n", pos);
+            return;
+        }
+
+        temp = temp->next;
+        pos++;
+    }
+
+    printf("Element not found\n");
+}
+
+int main()
+{
+    char x;
+
+    insert('A');
+    insert('B');
+    insert('C');
+    insert('D');
+
+    printf("Enter element to search: ");
+    scanf(" %c", &x);
+
+    search(x);
+
+    return 0;
+}
+```
+
+### Output:
+```text
+Enter element to search: C
+Element found at position 3
+```
+
+### Result:
 Thus, the program to search a given element in the given linked list is verified successfully.
 
+---
 
- 
-EXP NO:17  PROGRAM TO INSERT A NODE IN A LINKED LIST.
-Aim:
+## EXP NO: 17 – C PROGRAM TO INSERT A NODE IN A LINKED LIST
+
+### Aim:
 To write a C program to insert a node in a linked list.
-Algorithm:
-1.	Define the structure for a node in a linked list
-2.	Define the insert function to insert a new node with character data at the end of the linked list.
-3.	Initialize the head of the linked list as needed.
-4.	Call the insert function and perform other linked list operations as needed.
- 
-Program:
 
-//type your code here
+### Algorithm:
+1. Start the program.
+2. Define the structure for a node containing character data and a next pointer.
+3. Initialize the head pointer to NULL.
+4. Allocate memory for a new node using malloc().
+5. Assign the given data to the new node.
+6. If the list is empty, assign the new node to head.
+7. Otherwise, traverse the list until the last node.
+8. Connect the last node to the new node.
+9. Display the linked list.
+10. End the program.
 
-Output:
+### Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
-//paste your output here
+struct node
+{
+    char data;
+    struct node *next;
+} *head = NULL;
 
- 
-Result:
+void insert(char x)
+{
+    struct node *newnode = malloc(sizeof(struct node));
+
+    newnode->data = x;
+    newnode->next = NULL;
+
+    if(head == NULL)
+        head = newnode;
+    else
+    {
+        struct node *temp = head;
+
+        while(temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newnode;
+    }
+}
+
+void display()
+{
+    struct node *temp = head;
+
+    while(temp != NULL)
+    {
+        printf("%c ", temp->data);
+        temp = temp->next;
+    }
+}
+
+int main()
+{
+    insert('A');
+    insert('B');
+    insert('C');
+
+    printf("Linked list: ");
+    display();
+
+    return 0;
+}
+```
+
+### Output:
+```text
+Linked list: A B C
+```
+
+### Result:
 Thus, the program to insert a node in a linked list is verified successfully.
 
+---
 
- 
-EXP NO:18 C PROGRAM TO TRAVERSE A DOUBLY LINKED LIST
-Aim:
+## EXP NO: 18 – C PROGRAM TO TRAVERSE A DOUBLY LINKED LIST
+
+### Aim:
 To write a C program to traverse a doubly linked list.
 
-Algorithm:
-1.	Initialize a temporary pointer (temp) to the head of the list.
-2.	Use a while loop to traverse the list until the end (temp == NULL) is reached.
-3.	Inside the loop, print the data of the current node.
-4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
- 
-Program:
+### Algorithm:
+1. Start the program.
+2. Define a structure containing data, previous and next pointers.
+3. Initialize the head pointer to NULL.
+4. Create and insert nodes into the doubly linked list.
+5. Initialize a temporary pointer to head.
+6. Traverse the list using a while loop until the temporary pointer becomes NULL.
+7. Print the data of the current node.
+8. Move the temporary pointer to the next node.
+9. End the program.
 
-//type your code here
+### Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
-Output:
+struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+} *head = NULL;
 
-//paste your output here
+void insert(int x)
+{
+    struct node *newnode = malloc(sizeof(struct node));
 
+    newnode->data = x;
+    newnode->prev = NULL;
+    newnode->next = NULL;
 
-Result:
-Thus, the program to traverse a doubly linked list is verified successfully. 
+    if(head == NULL)
+        head = newnode;
+    else
+    {
+        struct node *temp = head;
 
+        while(temp->next != NULL)
+            temp = temp->next;
 
+        temp->next = newnode;
+        newnode->prev = temp;
+    }
+}
 
-EXP NO:19 C PROGRAM TO INSERT AN ELEMENT IN DOUBLY LINKED LIST
-Aim:
-To write a C program to insert an element in doubly linked list
+void display()
+{
+    struct node *temp = head;
 
-Algorithm:
-1.	Create a new node (newNode) and allocate memory for it.
-2.	Set the data of the new node to the provided value.
-3.	If the list is empty, set the new node as the head.
-4.	If the list is not empty, traverse the list to find the last node.
-5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
- 
-Program:
+    while(temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+}
 
-//type your code here
+int main()
+{
+    insert(10);
+    insert(20);
+    insert(30);
+    insert(40);
 
-Output:
+    printf("Doubly linked list: ");
+    display();
 
-//paste your output here
+    return 0;
+}
+```
 
+### Output:
+```text
+Doubly linked list: 10 20 30 40
+```
 
-Result:
-Thus, the program to insert an element in doubly linked list is verified successfully.
+### Result:
+Thus, the program to traverse a doubly linked list is verified successfully.
 
+---
 
+## EXP NO: 19 – C PROGRAM TO INSERT AN ELEMENT IN DOUBLY LINKED LIST
 
+### Aim:
+To write a C program to insert an element in a doubly linked list.
 
-EXP NO:20 C FUNCTION TO DELETE A GIVEN ELEMENT IN THE GIVEN LINKED LIST
+### Algorithm:
+1. Start the program.
+2. Define the structure for a doubly linked list node.
+3. Allocate memory for a new node using malloc().
+4. Assign the given value to the new node.
+5. Initialize the previous and next pointers to NULL.
+6. If the list is empty, assign the new node to head.
+7. Otherwise, traverse the list to find the last node.
+8. Set the last node's next pointer to the new node.
+9. Set the new node's previous pointer to the last node.
+10. Display the updated linked list.
+11. End the program.
 
+### Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
+struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+} *head = NULL;
 
+void insert(int x)
+{
+    struct node *newnode = malloc(sizeof(struct node));
 
-Aim:
+    newnode->data = x;
+    newnode->prev = NULL;
+    newnode->next = NULL;
+
+    if(head == NULL)
+        head = newnode;
+    else
+    {
+        struct node *temp = head;
+
+        while(temp->next != NULL)
+            temp = temp->next;
+
+        newnode->prev = temp;
+        temp->next = newnode;
+    }
+}
+
+void display()
+{
+    struct node *temp = head;
+
+    while(temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("\n");
+}
+
+int main()
+{
+    int x;
+
+    insert(10);
+    insert(20);
+    insert(30);
+
+    printf("Before insertion: ");
+    display();
+
+    printf("Enter element to insert: ");
+    scanf("%d", &x);
+
+    insert(x);
+
+    printf("After insertion: ");
+    display();
+
+    return 0;
+}
+```
+
+### Output:
+```text
+Before insertion: 10 20 30
+Enter element to insert: 40
+After insertion: 10 20 30 40
+```
+
+### Result:
+Thus, the program to insert an element in a doubly linked list is verified successfully.
+
+---
+
+## EXP NO: 20 – C FUNCTION TO DELETE A GIVEN ELEMENT IN THE GIVEN LINKED LIST
+
+### Aim:
 To write a C function that deletes a given element from a linked list.
 
-Algorithm:
-1.	Check if the Linked List is Empty:
-o	If the head of the linked list is NULL, print a message indicating the list is empty and exit the function.
-2.	Traverse the Linked List:
-o	Start from the head node and iterate through the list to find the node that contains the given element (data).
-3.	Handle Deletion of the First Node:
-o	If the element to be deleted is found in the head node:
-	Update the head of the linked list to point to the next node (i.e., head = head->next).
-	Free the memory allocated to the node to be deleted.
-	Exit the function.
-4.	Traverse and Delete from the Middle or End:
-o	If the element is not in the head node, continue traversing the list by checking each node’s next pointer.
-o	When the node with the element is found, update the previous node’s next pointer to point to the next node of the node to be deleted (prev->next = current->next).
-o	Free the memory allocated to the node to be deleted.
-5.	Handle the Case when the Element is Not Found:
-o	If the element is not found in any node, print a message indicating the element is not present in the list.
-6.	End the Function.
+### Algorithm:
+1. Start the program.
+2. Define the structure for a linked list node.
+3. Check whether the linked list is empty.
+4. If the list is empty, print "List is empty".
+5. If the head node contains the given element, update head to the next node and free the deleted node.
+6. Otherwise, traverse the linked list using current and previous pointers.
+7. If the element is found, update the previous node's next pointer.
+8. Free the memory allocated to the deleted node.
+9. If the element is not found, print "Element not found".
+10. Display the updated linked list.
+11. End the program.
 
+### Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
-Program:
+struct node
+{
+    int data;
+    struct node *next;
+} *head = NULL;
 
-//type your code here
+void insert(int x)
+{
+    struct node *newnode = malloc(sizeof(struct node));
 
-Output:
+    newnode->data = x;
+    newnode->next = NULL;
 
-//paste your output here
+    if(head == NULL)
+        head = newnode;
+    else
+    {
+        struct node *temp = head;
 
+        while(temp->next != NULL)
+            temp = temp->next;
 
+        temp->next = newnode;
+    }
+}
 
+void delete(int x)
+{
+    struct node *temp = head;
+    struct node *prev = NULL;
 
+    if(head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
 
-Result:
+    while(temp != NULL && temp->data != x)
+    {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if(temp == NULL)
+    {
+        printf("Element not found\n");
+        return;
+    }
+
+    if(prev == NULL)
+        head = temp->next;
+    else
+        prev->next = temp->next;
+
+    free(temp);
+}
+
+void display()
+{
+    struct node *temp = head;
+
+    while(temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("\n");
+}
+
+int main()
+{
+    int x;
+
+    insert(10);
+    insert(20);
+    insert(30);
+    insert(40);
+
+    printf("Before deletion: ");
+    display();
+
+    printf("Enter element to delete: ");
+    scanf("%d", &x);
+
+    delete(x);
+
+    printf("After deletion: ");
+    display();
+
+    return 0;
+}
+```
+
+### Output:
+```text
+Before deletion: 10 20 30 40
+Enter element to delete: 30
+After deletion: 10 20 40
+```
+
+### Result:
 Thus, the function that deletes a given element from a linked list is verified successfully.
-
-
-
-
-
