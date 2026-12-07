@@ -1,132 +1,401 @@
-EXP NO:11 C PROGRAM TO DISPLAY STACK ELEMENTS USING AN ARRAY.
+# ADVANCED C PROGRAMMING – MODULE 9
 
-Aim:
+## EXP NO: 11 – C PROGRAM TO DISPLAY STACK ELEMENTS USING AN ARRAY
+
+### Aim:
 To write a C program to display stack elements using an array.
-Algorithm:
-1.	Include Necessary Header Files
-2.	Declare Global Variables
-3.	Define the Display Function
-4.	Main Function (or Other Relevant Code)
-5.	Initialize the stack and top as needed.
-6.	Perform stack operations (push, pop, etc.).
-7.	Use the display function to visualize the stack's contents
- 
-Program:
 
-//type your code here
+### Algorithm:
+1. Include the necessary header file stdio.h.
+2. Declare global variables for the stack and top index.
+3. Define the display function.
+4. Check whether the stack is empty.
+5. Traverse the stack from top to bottom.
+6. Print each element of the stack.
+7. Call the display function from the main function.
+8. End the program.
 
-Output:
+### Program:
+```c
+#include <stdio.h>
 
-//paste your output here
+int stack[100], top = -1;
 
+void display()
+{
+    if(top == -1)
+        printf("Stack is empty\n");
+    else
+    {
+        for(int i = top; i >= 0; i--)
+            printf("%d\n", stack[i]);
+    }
+}
 
+int main()
+{
+    int n;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
 
-Result:
+    printf("Enter stack elements: ");
+    for(int i = 0; i < n; i++)
+        scanf("%d", &stack[++top]);
+
+    printf("Stack elements:\n");
+    display();
+
+    return 0;
+}
+```
+
+### Output:
+```text
+Enter number of elements: 3
+Enter stack elements: 10 20 30
+Stack elements:
+30
+20
+10
+```
+
+### Result:
 Thus, the program to display stack elements using an array is verified successfully.
- 
 
-EXP NO:12  PROGRAM TO PUSH THE GIVEN ELEMENT IN TO A STACK USING ARRAY.
-Aim:
-To create a C program to push the given element in to a stack using array.
-Algorithm:
-1.	Declare global variables for the stack size, top index, and the stack itself.
-2.	Define the push function to add a floating-point number to the stack.
-3.	Initialize the stack size, top index, and the stack itself.
-4.	Call the push function as needed.
- 
-Program:
+---
 
-//type your code here
+## EXP NO: 12 – C PROGRAM TO PUSH THE GIVEN ELEMENT INTO A STACK USING ARRAY
 
-Output:
+### Aim:
+To write a C program to push the given element into a stack using an array.
 
-//paste your output here
+### Algorithm:
+1. Start the program.
+2. Declare global variables for the stack, size and top index.
+3. Define the push function to accept a floating-point number.
+4. Check whether the stack is full.
+5. If the stack is full, print "Stack Overflow".
+6. Otherwise, increment top and insert the element.
+7. Call the push function from the main function.
+8. Display the stack elements.
+9. End the program.
 
+### Program:
+```c
+#include <stdio.h>
 
+int size = 100, top = -1;
+float stack[100];
 
+void push(float x)
+{
+    if(top == size - 1)
+        printf("Stack Overflow\n");
+    else
+        stack[++top] = x;
+}
 
-Result:
-Thus, the program to push the given element in to a stack using array is verified successfully
+void display()
+{
+    for(int i = top; i >= 0; i--)
+        printf("%.2f\n", stack[i]);
+}
 
+int main()
+{
+    int n;
+    float x;
 
- 
-EXP NO:13 C PROGRAM TO DISPLAY QUEUE ELEMENTS USING ARRAY.
-Aim:
-To write a C program to display queue elements using array
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
 
-Algorithm:
-1.	Declare global variables for the queue, rear, front, and iteration.
-2.	Define the display function to print the elements of the queue.
-3.	Initialize the queue, rear, and front as needed.
-4.	Call the display function and perform other queue operations as needed.
- 
-Program:
+    printf("Enter elements: ");
+    for(int i = 0; i < n; i++)
+    {
+        scanf("%f", &x);
+        push(x);
+    }
 
-//type your code here
+    printf("Stack elements:\n");
+    display();
 
-Output:
+    return 0;
+}
+```
 
-//paste your output here
+### Output:
+```text
+Enter number of elements: 3
+Enter elements: 10.11 20.22 30.33
+Stack elements:
+30.33
+20.22
+10.11
+```
 
+### Result:
+Thus, the program to push the given element into a stack using an array is verified successfully.
 
-Result:
-Thus, the program to display queue elements using array is verified successfully.
+---
 
+## EXP NO: 13 – C PROGRAM TO DISPLAY QUEUE ELEMENTS USING ARRAY
 
- 
-EXP NO:14 C PROGRAM TO INSERT ELEMENTS IN QUEUE USING ARRAY.
-Aim:
-To write a C program to insert elements in queue using array.
+### Aim:
+To write a C program to display queue elements using an array.
 
-Algorithm:
-1.	Declare global variables for the size, rear, front, and the queue itself.
-2.	Define the enqueue function to add a float to the queue.
-3.	Initialize the rear, front, and size of the queue as needed.
-4.	Call the enqueue function as needed.
+### Algorithm:
+1. Start the program.
+2. Declare global variables for the queue, front and rear.
+3. Define the display function.
+4. Check whether the queue is empty.
+5. If the queue is empty, print "Queue is empty".
+6. Otherwise, traverse the queue from front to rear.
+7. Print each element of the queue.
+8. Call the display function from the main function.
+9. End the program.
 
-Program:
+### Program:
+```c
+#include <stdio.h>
 
-//type your code here
+int queue[100], front = -1, rear = -1;
 
-Output:
+void display()
+{
+    if(front == -1)
+        printf("Queue is empty\n");
+    else
+    {
+        for(int i = front; i <= rear; i++)
+            printf("%d\n", queue[i]);
+    }
+}
 
-//paste your output here
+int main()
+{
+    int n;
 
-Result:
-Thus, the program to insert elements in queue using array is verified successfully.
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
 
+    printf("Enter queue elements: ");
+    for(int i = 0; i < n; i++)
+    {
+        if(front == -1)
+            front = 0;
 
+        scanf("%d", &queue[++rear]);
+    }
 
- 
-EXP NO:15 C FUNCTION TO DELETE ELEMENTS IN QUEUE USING ARRAY
+    printf("Queue elements:\n");
+    display();
 
+    return 0;
+}
+```
 
+### Output:
+```text
+Enter number of elements: 3
+Enter queue elements: 10 20 30
+Queue elements:
+10
+20
+30
+```
 
-Aim:
+### Result:
+Thus, the program to display queue elements using an array is verified successfully.
 
-To create a function in C that deletes an element from a queue implemented using an array.
+---
 
-Algorithm:
+## EXP NO: 14 – C PROGRAM TO INSERT ELEMENTS IN QUEUE USING ARRAY
 
-1.	Check if the Queue is Empty
-o	If the front pointer is -1, it means the queue is empty, and there are no elements to delete. Print a message indicating that the queue is empty.
-2.	Delete the Front Element
-o	If the queue is not empty, the element at the front index is deleted.
-o	Increment the front pointer by 1 to remove the element and point to the next element in the queue.
-3.	Check if the Queue Becomes Empty After Deletion:
-o	After deletion, check if the front pointer has passed the rear pointer (front > rear). If this is true, reset both front and rear to -1, indicating that the queue is now empty.
-4.	End the Function.
+### Aim:
+To write a C program to insert elements in a queue using an array.
 
+### Algorithm:
+1. Start the program.
+2. Declare global variables for the queue, size, front and rear.
+3. Define the enqueue function to accept a floating-point number.
+4. Check whether the queue is full.
+5. If the queue is full, print "Queue Overflow".
+6. If the queue is empty, initialize front to 0.
+7. Increment rear and insert the element.
+8. Call the enqueue function from the main function.
+9. Display the queue elements.
+10. End the program.
 
+### Program:
+```c
+#include <stdio.h>
 
-Program:
+int size = 100, front = -1, rear = -1;
+float queue[100];
 
-//type your code here
+void enqueue(float x)
+{
+    if(rear == size - 1)
+        printf("Queue Overflow\n");
+    else
+    {
+        if(front == -1)
+            front = 0;
 
-Output:
+        queue[++rear] = x;
+    }
+}
 
-//paste your output here
+void display()
+{
+    if(front == -1)
+        printf("Queue is empty\n");
+    else
+    {
+        for(int i = front; i <= rear; i++)
+            printf("%.2f\n", queue[i]);
+    }
+}
 
+int main()
+{
+    int n;
+    float x;
 
-Result:
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for(int i = 0; i < n; i++)
+    {
+        scanf("%f", &x);
+        enqueue(x);
+    }
+
+    printf("Queue elements:\n");
+    display();
+
+    return 0;
+}
+```
+
+### Output:
+```text
+Enter number of elements: 3
+Enter elements: 10.11 20.22 30.33
+Queue elements:
+10.11
+20.22
+30.33
+```
+
+### Result:
+Thus, the program to insert elements in a queue using an array is verified successfully.
+
+---
+
+## EXP NO: 15 – C FUNCTION TO DELETE ELEMENTS IN QUEUE USING ARRAY
+
+### Aim:
+To write a C function to delete an element from a queue implemented using an array.
+
+### Algorithm:
+1. Start the program.
+2. Declare global variables for the queue, front and rear.
+3. Define the dequeue function.
+4. Check whether front is equal to -1.
+5. If the queue is empty, print "Queue Underflow".
+6. Otherwise, delete the element at the front index.
+7. Increment front by 1.
+8. If front becomes greater than rear, reset both front and rear to -1.
+9. Display the remaining queue elements.
+10. End the program.
+
+### Program:
+```c
+#include <stdio.h>
+
+int queue[100], front = -1, rear = -1;
+
+void enqueue(int x)
+{
+    if(rear == 99)
+        printf("Queue Overflow\n");
+    else
+    {
+        if(front == -1)
+            front = 0;
+
+        queue[++rear] = x;
+    }
+}
+
+void dequeue()
+{
+    if(front == -1)
+        printf("Queue Underflow\n");
+    else
+    {
+        printf("Deleted element: %d\n", queue[front]);
+        front++;
+
+        if(front > rear)
+            front = rear = -1;
+    }
+}
+
+void display()
+{
+    if(front == -1)
+        printf("Queue is empty\n");
+    else
+    {
+        for(int i = front; i <= rear; i++)
+            printf("%d\n", queue[i]);
+    }
+}
+
+int main()
+{
+    int n, x;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for(int i = 0; i < n; i++)
+    {
+        scanf("%d", &x);
+        enqueue(x);
+    }
+
+    printf("Queue before deletion:\n");
+    display();
+
+    dequeue();
+
+    printf("Queue after deletion:\n");
+    display();
+
+    return 0;
+}
+```
+
+### Output:
+```text
+Enter number of elements: 4
+Enter elements: 10 20 30 40
+Queue before deletion:
+10
+20
+30
+40
+Deleted element: 10
+Queue after deletion:
+20
+30
+40
+```
+
+### Result:
 Thus, the function that deletes an element from a queue implemented using an array is verified successfully.
